@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package hydra.v1;
+
+service ComputeGrid {
+  // Enterprise Client requests compute
+  rpc RequestAllocation (AllocationRequest) returns (AllocationResponse) {}
+  
+  // Real-time status stream
+  rpc StreamStatus (StatusRequest) returns (stream NodeStatus) {}
+}
+
+message AllocationRequest {
+  string tenant_id = 1;
+  int32 required_gpus = 2;
+  string min_vram = 3; // "24GB"
+  string docker_image = 4;
+  map<string, string> env_vars = 5; // Environment variables
+  repeated string ports = 6; // "8080:80"
+  string payment_token = 7; // "USDT", "CLORE", "RNDR"
+  float bid_price = 8; // Price per hour offered
+}
+
+message AllocationResponse {
+  string job_id = 1;
+  repeated string assigned_nodes = 2;
+  string status = 3;
+}
+
+message StatusRequest {
+  string job_id = 1;
+}
+
+message NodeStatus {
+  string node_id = 1;
+  float gpu_load = 2;
+  float temp = 3;
+}

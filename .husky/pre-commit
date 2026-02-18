@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+if command -v npx >/dev/null 2>&1; then
+  npx lint-staged && npm run check || powershell -NoProfile -ExecutionPolicy Bypass -File .husky/pre-commit.ps1
+else
+  powershell -NoProfile -ExecutionPolicy Bypass -File .husky/pre-commit.ps1
+fi

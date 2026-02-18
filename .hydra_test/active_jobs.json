@@ -1,0 +1,26 @@
+{
+  "active_jobs": [
+    [
+      "JOB-1",
+      {
+        "spec": {
+          "image": "busybox"
+        },
+        "startTime": 1771397108021,
+        "nodes": [
+          "node-1"
+        ],
+        "payment": {
+          "token": "USDT",
+          "price": 0.1
+        }
+      }
+    ]
+  ],
+  "node_map": [
+    [
+      "node-1",
+      "JOB-1"
+    ]
+  ]
+}

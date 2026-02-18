@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+if command -v npm >/dev/null 2>&1; then
+  npm run verify || powershell -NoProfile -ExecutionPolicy Bypass -Command "npm run verify"
+else
+  powershell -NoProfile -ExecutionPolicy Bypass -Command "npm run verify"
+fi

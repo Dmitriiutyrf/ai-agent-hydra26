@@ -1,0 +1,468 @@
+{
+  "session": "92C9Z",
+  "mode": "soft",
+  "threshold": 20,
+  "sections": {
+    "headers": true,
+    "shaders": true,
+    "eslint": true,
+    "syntax": true,
+    "dead": true,
+    "innovation": true
+  },
+  "headers": {
+    "violations": 31
+  },
+  "shaders": {
+    "weak": 0,
+    "approvals": 6
+  },
+  "eslint": {
+    "errors": 0,
+    "warnings": 24,
+    "fixedFiles": 0,
+    "perRule": {
+      "no-unused-vars": 24
+    }
+  },
+  "modernJS": [
+    {
+      "file": "C:\\Projects\\CPU Maining\\server\\middleware\\http.js",
+      "type": "modern",
+      "message": "No modern JS constructs (const/let/async/await/import) found."
+    }
+  ],
+  "legacyAPI": [
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\atlas-sync.js",
+      "type": "legacy",
+      "message": "Synchronous fs.readFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\atlas-sync.js",
+      "type": "legacy",
+      "message": "Synchronous fs.writeFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\crypto_listener.js",
+      "type": "legacy",
+      "message": "Synchronous fs.readFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\crypto_listener.js",
+      "type": "legacy",
+      "message": "Synchronous fs.writeFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\crypto_listener.js",
+      "type": "legacy",
+      "message": "CommonJS export used (prefer ES modules)"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\final_audit.js",
+      "type": "legacy",
+      "message": "http.request used (prefer fetch)"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\final_audit.js",
+      "type": "legacy",
+      "message": "Synchronous fs.readFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\inquisitor.js",
+      "type": "legacy",
+      "message": "Synchronous fs.readFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\inquisitor.js",
+      "type": "legacy",
+      "message": "Synchronous fs.writeFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\payout_calculator.js",
+      "type": "legacy",
+      "message": "CommonJS export used (prefer ES modules)"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\test_spot_pricing.js",
+      "type": "legacy",
+      "message": "Synchronous fs.readFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\test_spot_pricing.js",
+      "type": "legacy",
+      "message": "Synchronous fs.writeFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\test_tg_bot_flow.js",
+      "type": "legacy",
+      "message": "Synchronous fs.readFileSync used"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\scripts\\test_vpn_controller.js",
+      "type": "legacy",
+      "message": "CommonJS export used (prefer ES modules)"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\config\\constants.js",
+      "type": "legacy",
+      "message": "CommonJS export used (prefer ES modules)"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\config\\env.js",
+      "type": "legacy",
+      "message": "CommonJS export used (prefer ES modules)"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\config\\rateLimiter.js",
+      "type": "legacy",
+      "message": "CommonJS export used (prefer ES modules)"
+    },
+    {
+      "file": "C:\\Projects\\CPU Maining\\agent\\anti_cheat.js",
+      "type": "legacy",
+      "message": "Synchronous fs.readFileSync used"
+    }
+  ],
+  "forbiddenPackages": [],
+  "innovation": {
+    "trendingLibraries": [
+      {
+        "name": "eslint",
+        "desc": "An AST-based pattern checker for JavaScript."
+      },
+      {
+        "name": "@typescript-eslint/typescript-estree",
+        "desc": "A parser that converts TypeScript source code into an ESTree compatible form"
+      },
+      {
+        "name": "jquery",
+        "desc": "JavaScript library for DOM operations"
+      },
+      {
+        "name": "@babel/parser",
+        "desc": "A JavaScript parser"
+      },
+      {
+        "name": "@typescript-eslint/parser",
+        "desc": "An ESLint custom parser which leverages TypeScript ESTree"
+      }
+    ],
+    "recommendations": [
+      "Use const/let, async/await, import/export, ?., ??",
+      "Prefer fetch for HTTP calls",
+      "Use fs.promises.* (async I/O)",
+      "Use ES modules export syntax",
+      "Consider Zod/Joi for validation",
+      "Consider RxJS for streams where applicable"
+    ],
+    "sources": {
+      "github": [
+        {
+          "name": "Nardien/nardien.github.io",
+          "url": "https://github.com/Nardien/nardien.github.io",
+          "desc": "Github Pages template for academic personal websites, forked from mmistakes/minimal-mistakes"
+        },
+        {
+          "name": "cloud-sdk-builds/client-bedrock",
+          "url": "https://github.com/cloud-sdk-builds/client-bedrock",
+          "desc": "Prebuilt AWS SDK for JavaScript v3 browser modules, ready for direct use via import maps and jsDelivr CDN — no bundler, no build step, just plug and play."
+        },
+        {
+          "name": "Stranger-Siv/Kaam247",
+          "url": "https://github.com/Stranger-Siv/Kaam247",
+          "desc": ""
+        },
+        {
+          "name": "theissn/531-calculator",
+          "url": "https://github.com/theissn/531-calculator",
+          "desc": ""
+        },
+        {
+          "name": "creadorimaginari-ai/FOCUSWORK",
+          "url": "https://github.com/creadorimaginari-ai/FOCUSWORK",
+          "desc": ""
+        }
+      ],
+      "rss": [
+        {
+          "feed": "https://hnrss.org/newest",
+          "title": "<![CDATA[Lessons learned from rebuilding a 19-year-old platform in one week with Claude]]>",
+          "url": "https://gist.github.com/janit/6559e97ceb00e444b9aecb3c00dfdf16",
+          "date": ""
+        },
+        {
+          "feed": "https://hnrss.org/newest",
+          "title": "<![CDATA[Show HN: CoThou v0.2 – Autonomous Superagent]]>",
+          "url": "https://cothou.com/",
+          "date": ""
+        },
+        {
+          "feed": "https://hnrss.org/newest",
+          "title": "<![CDATA[DHS demands Google, Reddit, Meta, Discord provide data of users criticizing ICE]]>",
+          "url": "https://www.reddit.com/r/politics/s/DR5OaH9CV1",
+          "date": ""
+        },
+        {
+          "feed": "https://dev.to/feed",
+          "title": "Choosing a PDF SDK: All the Features You Need, Without the Performance Tax",
+          "url": "https://dev.to/giacomo_verdi_5c597d69759/choosing-a-pdf-sdk-all-the-features-you-need-without-the-performance-tax-4l62",
+          "date": ""
+        },
+        {
+          "feed": "https://dev.to/feed",
+          "title": "Printable Route Directions with Geoapify: Complete Demo Walkthrough",
+          "url": "https://dev.to/geoapify-maps-api/printable-route-directions-with-geoapify-complete-demo-walkthrough-2keh",
+          "date": ""
+        },
+        {
+          "feed": "https://dev.to/feed",
+          "title": "Daily Challenge #5 : The \"Checkbox\" Logic Gate 🎛️",
+          "url": "https://dev.to/bingkahu/daily-challenge-5-the-checkbox-logic-gate-1a62",
+          "date": ""
+        },
+        {
+          "feed": "https://www.smashingmagazine.com/feed/",
+          "title": "<![CDATA[Building Digital Trust: An Empathy-Centred UX Framework For Mental Health Apps]]>",
+          "url": "https://smashingmagazine.com/2026/02/building-empathy-centred-ux-framework-mental-health-apps/",
+          "date": ""
+        },
+        {
+          "feed": "https://www.smashingmagazine.com/feed/",
+          "title": "<![CDATA[Designing For Agentic AI: Practical UX Patterns For Control, Consent, And Accountability]]>",
+          "url": "https://smashingmagazine.com/2026/02/designing-agentic-ai-practical-ux-patterns/",
+          "date": ""
+        },
+        {
+          "feed": "https://www.smashingmagazine.com/feed/",
+          "title": "<![CDATA[CSS <code>@scope</code>: An Alternative To Naming Conventions And Heavy Abstractions]]>",
+          "url": "https://smashingmagazine.com/2026/02/css-scope-alternative-naming-conventions/",
+          "date": ""
+        },
+        {
+          "feed": "https://devblogs.microsoft.com/typescript/feed/",
+          "title": "Announcing TypeScript 6.0 Beta",
+          "url": "https://devblogs.microsoft.com/typescript/announcing-typescript-6-0-beta/",
+          "date": ""
+        }
+      ],
+      "google": [],
+      "bing": [],
+      "ui": [
+        {
+          "name": "react",
+          "desc": "React is a JavaScript library for building user interfaces."
+        },
+        {
+          "name": "react-redux",
+          "desc": "Official React bindings for Redux"
+        },
+        {
+          "name": "react-hook-form",
+          "desc": "Performant, flexible and extensible forms library for React Hooks"
+        },
+        {
+          "name": "svelte",
+          "desc": "Cybernetically enhanced web apps"
+        },
+        {
+          "name": "swiper",
+          "desc": "Most modern mobile touch slider and framework with hardware accelerated transitions"
+        },
+        {
+          "name": "@urql/svelte",
+          "desc": "A highly customizable and versatile GraphQL client for Svelte"
+        },
+        {
+          "name": "vue",
+          "desc": "The progressive JavaScript framework for building modern web UI."
+        },
+        {
+          "name": "@vue/reactivity",
+          "desc": "@vue/reactivity"
+        },
+        {
+          "name": "@vue/compiler-dom",
+          "desc": "@vue/compiler-dom"
+        },
+        {
+          "name": "d3",
+          "desc": "Data-Driven Documents"
+        }
+      ],
+      "uiReleases": [
+        {
+          "repo": "facebook/react",
+          "notes": []
+        },
+        {
+          "repo": "vuejs/core",
+          "notes": []
+        },
+        {
+          "repo": "sveltejs/svelte",
+          "notes": []
+        },
+        {
+          "repo": "d3/d3",
+          "notes": []
+        },
+        {
+          "repo": "mrdoob/three.js",
+          "notes": []
+        },
+        {
+          "repo": "tailwindlabs/tailwindcss",
+          "notes": []
+        }
+      ],
+      "changelog": [
+        {
+          "repo": "Nardien/nardien.github.io",
+          "releases": [],
+          "changelog": ""
+        },
+        {
+          "repo": "cloud-sdk-builds/client-bedrock",
+          "releases": [],
+          "changelog": ""
+        },
+        {
+          "repo": "Stranger-Siv/Kaam247",
+          "releases": [],
+          "changelog": ""
+        },
+        {
+          "repo": "theissn/531-calculator",
+          "releases": [],
+          "changelog": ""
+        },
+        {
+          "repo": "creadorimaginari-ai/FOCUSWORK",
+          "releases": [],
+          "changelog": ""
+        }
+      ]
+    }
+  },
+  "syntax": {
+    "jsonErrors": [],
+    "yamlErrors": [],
+    "mdErrors": []
+  },
+  "deadFiles": [],
+  "codemods": {
+    "suggestions": [
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\atlas-sync.js",
+        "actions": [
+          "Replace fs.readFileSync with await fs.promises.readFile",
+          "Replace fs.writeFileSync with await fs.promises.writeFile",
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\crypto_listener.js",
+        "actions": [
+          "Replace fs.readFileSync with await fs.promises.readFile",
+          "Replace fs.writeFileSync with await fs.promises.writeFile",
+          "Replace module.exports with ES module export",
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\final_audit.js",
+        "actions": [
+          "Replace fs.readFileSync with await fs.promises.readFile",
+          "Replace http/https.request with fetch",
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\inquisitor.js",
+        "actions": [
+          "Replace fs.readFileSync with await fs.promises.readFile",
+          "Replace fs.writeFileSync with await fs.promises.writeFile",
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\payout_calculator.js",
+        "actions": [
+          "Replace module.exports with ES module export",
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\setup_hooks.js",
+        "actions": [
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\test_arbitrage_bot.js",
+        "actions": [
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\test_financial_e2e.js",
+        "actions": [
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\test_financial_security.js",
+        "actions": [
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\test_scenario.js",
+        "actions": [
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\test_spot_pricing.js",
+        "actions": [
+          "Replace fs.readFileSync with await fs.promises.readFile",
+          "Replace fs.writeFileSync with await fs.promises.writeFile",
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\test_tg_bot_flow.js",
+        "actions": [
+          "Replace fs.readFileSync with await fs.promises.readFile",
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\test_tg_bot_mock.js",
+        "actions": [
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\test_vpn_controller.js",
+        "actions": [
+          "Replace module.exports with ES module export",
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\scripts\\unit_watch.js",
+        "actions": [
+          "Replace require(...) with import"
+        ]
+      },
+      {
+        "file": "C:\\Projects\\CPU Maining\\agent\\anti_cheat.js",
+        "actions": [
+          "Replace fs.readFileSync with await fs.promises.readFile"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "active_jobs": [
+    [
+      "JOB-1771341265052-103",
+      {
+        "spec": {
+          "dockerImage": "pytorch/pytorch:latest",
+          "env": {
+            "JOB_TYPE": "arbitrage_fill",
+            "TARGET_GPU": "B200"
+          }
+        },
+        "startTime": 1771341265052,
+        "nodes": [],
+        "payment": {
+          "token": "USDT",
+          "price": 0
+        }
+      }
+    ]
+  ],
+  "node_map": []
+}

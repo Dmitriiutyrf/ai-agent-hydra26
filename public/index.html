@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYDRA // NEXUS OVERWATCH [WEBGL2_ENGINE]</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Core Engine: Three.js r128 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Post-Processing Pipeline (Essential for AAA Glow) -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+
+    <!-- Data Vis -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- [WEBGL_LAYER] Fullscreen Render Target -->
+    <div id="webgl-container"></div>
+    
+    <!-- [UI_LAYER] HUD Overlay -->
+    <div class="hud-overlay">
+        <header>
+            <div class="logo">
+                <span class="glitch" data-text="HYDRA">HYDRA</span>
+                <span class="sub">NEXUS_CORE [GPU_ACCELERATED]</span>
+            </div>
+            <div class="system-status">
+                <span class="status-indicator online"></span>
+                SYSTEM: <span id="sys-status">ONLINE</span>
+            </div>
+            <div class="clock" id="clock">00:00:00</div>
+        </header>
+
+        <main class="dashboard-grid">
+            <!-- LEFT PANEL: System Resources -->
+            <section class="card glass side-panel">
+                <h3>SYSTEM RESOURCES</h3>
+                <div class="resource-group">
+                    <label>CPU LOAD [<span id="cpu-model">...</span>]</label>
+                    <div class="bar-container"><div class="bar-fill" id="cpu-bar" style="width: 0%"></div></div>
+                    <span class="val" id="cpu-val">0%</span>
+                </div>
+                <div class="resource-group">
+                    <label>RAM USAGE</label>
+                    <div class="bar-container"><div class="bar-fill" id="ram-bar" style="width: 0%"></div></div>
+                    <span class="val" id="ram-val">0 / 0 GB</span>
+                </div>
+                <div class="resource-group">
+                    <label>UPTIME</label>
+                    <span class="val" id="uptime-val">00:00:00</span>
+                </div>
+                <hr class="cyber-hr">
+                <h3>ACTIVE JOBS</h3>
+                <div class="job-list" id="active-jobs-list">
+                    <div class="job-item empty">NO ACTIVE JOBS</div>
+                </div>
+                <hr class="cyber-hr">
+                <h3>CACHE METRICS</h3>
+                <div class="resource-group">
+                    <label>HF Cache Size</label>
+                    <span class="val" id="hf-size-val">0</span>
+                </div>
+                <div class="resource-group">
+                    <label>HF Cache Hits</label>
+                    <span class="val" id="hf-hits-val">0</span>
+                </div>
+                <div class="resource-group">
+                    <label>HF Cache Misses</label>
+                    <span class="val" id="hf-miss-val">0</span>
+                </div>
+            </section>
+
+            <!-- CENTER PANEL: WebGL Viewport (Transparent) -->
+            <section class="card main-view transparent">
+                <div class="card-header">
+                    <h3>NETWORK TOPOLOGY [REALTIME]</h3>
+                    <div class="controls">
+                        <button class="btn active" id="btn-net">GRAPH</button>
+                        <button class="btn" id="btn-data">DATA</button>
+                    </div>
+                </div>
+                <!-- WebGL canvas is behind this -->
+            </section>
+
+            <!-- RIGHT PANEL: Node List & Logs -->
+            <section class="card glass side-panel">
+                <h3>FLEET STATUS [<span id="node-count">0</span>]</h3>
+                <div class="scroll-container">
+                    <table class="cyber-table">
+                        <thead><tr><th>ID</th><th>TYPE</th><th>STS</th></tr></thead>
+                        <tbody id="node-table-body"></tbody>
+                    </table>
+                </div>
+                <hr class="cyber-hr">
+                <h3>SYSTEM EVENTS</h3>
+                <div class="terminal-window" id="log-window">
+                    <div class="log-entry"><span class="time">[INIT]</span> <span class="sys">KERNEL</span> Dashboard Loaded...</div>
+                </div>
+            </section>
+        </main>
+        </main>
+    </div>
+
+    <!-- Scanline Effect (CSS) -->
+    <div class="scanline"></div>
+    <div class="vignette"></div>
+
+    <!-- [LOGIC_PROVE] Semantic Flux Engine (GPGPU) -->
+    <script src="SemanticFlux.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

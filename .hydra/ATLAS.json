@@ -1,0 +1,497 @@
+{
+  "project_name": "CPU Maining",
+  "identifiers": {
+    "anti_cheat_guard": {
+      "file": "agent\\anti_cheat.js",
+      "trigger": "gpu_verification",
+      "methods": [
+        "AntiCheat"
+      ],
+      "dependencies": [
+        "child_process",
+        "path",
+        "fs",
+        "crypto",
+        "./logger"
+      ]
+    },
+    "gpu_hardware_bridge": {
+      "file": "agent\\gpu_interface.js",
+      "trigger": "gpu_monitoring_cycle",
+      "methods": [
+        "GpuInterface",
+        "executeQuery",
+        "parseOutput"
+      ],
+      "dependencies": [
+        "child_process",
+        "./logger"
+      ]
+    },
+    "kernel_logger": {
+      "file": "agent\\logger.js",
+      "trigger": "system_event_logging",
+      "methods": [
+        "KernelLogger"
+      ],
+      "dependencies": [
+        "fs",
+        "path"
+      ]
+    },
+    "agent_orchestrator_main": {
+      "file": "agent\\main.js",
+      "trigger": "service_start",
+      "methods": [
+        "Orchestrator"
+      ],
+      "dependencies": [
+        "dotenv",
+        "./logger",
+        "./gpu_interface",
+        "./payload_manager",
+        "./network_client",
+        "./anti_cheat",
+        "../package.json"
+      ]
+    },
+    "network_binary_uplink": {
+      "file": "agent\\network_client.js",
+      "trigger": "agent_startup",
+      "methods": [
+        "NetworkClient"
+      ],
+      "dependencies": [
+        "ws",
+        "./logger",
+        "crypto",
+        "fast-json-stable-stringify",
+        "../package.json"
+      ]
+    },
+    "payload_process_manager": {
+      "file": "agent\\payload_manager.js",
+      "trigger": "start_stop_workload",
+      "methods": [
+        "PayloadManager"
+      ],
+      "dependencies": [
+        "child_process",
+        "path",
+        "fs",
+        "./logger",
+        "child_process",
+        "child_process"
+      ]
+    },
+    "service_wrapper": {
+      "file": "agent\\service.js",
+      "trigger": "install_uninstall",
+      "methods": [],
+      "dependencies": [
+        "node-windows",
+        "path",
+        "./logger"
+      ]
+    },
+    "dashboard_webgl2_engine": {
+      "file": "public\\app.js",
+      "trigger": "On index.html load",
+      "methods": [
+        "init",
+        "initThreeJS",
+        "animate",
+        "onWindowResize",
+        "fetchData",
+        "updateDashboard",
+        "totalGB",
+        "freeGB",
+        "usedGB",
+        "memPerc",
+        "updateVisuals",
+        "activity",
+        "initClock",
+        "log"
+      ],
+      "dependencies": []
+    },
+    "semantic_flux_engine": {
+      "file": "public\\SemanticFlux.js",
+      "trigger": "on_threejs_init",
+      "methods": [
+        "SemanticFlux",
+        "x"
+      ],
+      "dependencies": []
+    },
+    "atlas_sync_main": {
+      "file": "scripts\\atlas-sync.js",
+      "trigger": "pre_build_synchronization",
+      "methods": [
+        "scanFile",
+        "X",
+        "X",
+        "X",
+        "walkDir"
+      ],
+      "dependencies": [
+        "fs",
+        "path"
+      ]
+    },
+    "ton_crypto_listener": {
+      "file": "scripts\\crypto_listener.js",
+      "trigger": "server_start",
+      "methods": [
+        "CryptoListener"
+      ],
+      "dependencies": [
+        "@ton/ton",
+        "../agent/logger",
+        "fs",
+        "path"
+      ]
+    },
+    "inquisitor_main": {
+      "file": "scripts\\inquisitor.js",
+      "trigger": "pre_build_verification",
+      "methods": [
+        "scanFile",
+        "walkDir"
+      ],
+      "dependencies": [
+        "fs",
+        "path",
+        "child_process"
+      ]
+    },
+    "server_payout_calculator": {
+      "file": "scripts\\payout_calculator.js",
+      "trigger": "run_via_cron_daily",
+      "methods": [
+        "getTonWallet",
+        "loadDB",
+        "saveDB",
+        "calculatePayouts"
+      ],
+      "dependencies": [
+        "dotenv",
+        "fs",
+        "path",
+        "../agent/logger",
+        "@ton/ton",
+        "@ton/crypto",
+        "@ton/ton"
+      ]
+    },
+    "test_arbitrage_bot": {
+      "file": "scripts\\test_arbitrage_bot.js",
+      "trigger": "test_phase",
+      "methods": [
+        "MockController",
+        "runTests"
+      ],
+      "dependencies": [
+        "assert",
+        "../server/arbitrage_bot",
+        "../agent/logger"
+      ]
+    },
+    "financial_e2e_test": {
+      "file": "scripts\\test_financial_e2e.js",
+      "trigger": "pre_release_check",
+      "methods": [
+        "backup",
+        "restore",
+        "run"
+      ],
+      "dependencies": [
+        "fs",
+        "path",
+        "child_process"
+      ]
+    },
+    "test_financial_security": {
+      "file": "scripts\\test_financial_security.js",
+      "trigger": "pre_commit",
+      "methods": [
+        "testMemoParsing",
+        "testServerStateLogic",
+        "runTests"
+      ],
+      "dependencies": [
+        "assert",
+        "./crypto_listener",
+        "../agent/logger"
+      ]
+    },
+    "system_integration_test": {
+      "file": "scripts\\test_scenario.js",
+      "trigger": "on_demand_verification",
+      "methods": [
+        "sleep",
+        "fetchWithAuth",
+        "waitForNode",
+        "waitForPoints",
+        "sendCommand",
+        "run"
+      ],
+      "dependencies": [
+        "child_process",
+        "http"
+      ]
+    },
+    "test_spot_pricing": {
+      "file": "scripts\\test_spot_pricing.js",
+      "trigger": "manual_verification",
+      "methods": [
+        "run"
+      ],
+      "dependencies": [
+        "fs",
+        "path",
+        "../server/price_aggregator",
+        "./payout_calculator",
+        "../agent/logger"
+      ]
+    },
+    "test_tg_bot_flow": {
+      "file": "scripts\\test_tg_bot_flow.js",
+      "trigger": "manual_verification",
+      "methods": [
+        "MockContext",
+        "run"
+      ],
+      "dependencies": [
+        "fs",
+        "path",
+        "../server/tg_bot_logic",
+        "../agent/logger"
+      ]
+    },
+    "test_tg_bot_mock": {
+      "file": "scripts\\test_tg_bot_mock.js",
+      "trigger": "manual_verification",
+      "methods": [
+        "MockContext",
+        "runTest"
+      ],
+      "dependencies": [
+        "../server/tg_bot_logic.js",
+        "../agent/logger"
+      ]
+    },
+    "test_vpn_controller": {
+      "file": "scripts\\test_vpn_controller.js",
+      "trigger": "test_phase",
+      "methods": [
+        "runTests"
+      ],
+      "dependencies": [
+        "assert",
+        "path",
+        "proxyquire"
+      ]
+    },
+    "ai_sentinel_core": {
+      "file": "server\\ai_manager.js",
+      "trigger": "user_message_received",
+      "methods": [
+        "AISentinel"
+      ],
+      "dependencies": [
+        "../agent/logger",
+        "https",
+        "https-proxy-agent"
+      ]
+    },
+    "arbitrage_engine_core": {
+      "file": "server\\arbitrage_bot.js",
+      "trigger": "server_start",
+      "methods": [
+        "ArbitrageBot"
+      ],
+      "dependencies": [
+        "../agent/logger",
+        "./price_aggregator"
+      ]
+    },
+    "grpc_bridge_implementation": {
+      "file": "server\\grpc_bridge.js",
+      "trigger": "on_startup if GRPC_ENABLED=true",
+      "methods": [
+        "GrpcBridge"
+      ],
+      "dependencies": [
+        "@grpc/grpc-js",
+        "@grpc/proto-loader",
+        "path",
+        "../agent/logger"
+      ]
+    },
+    "price_aggregator_service": {
+      "file": "server\\price_aggregator.js",
+      "trigger": "server_start",
+      "methods": [
+        "PriceAggregator"
+      ],
+      "dependencies": [
+        "fs",
+        "path",
+        "../agent/logger"
+      ]
+    },
+    "telegram_bot_main": {
+      "file": "server\\tg_bot.js",
+      "trigger": "server_start",
+      "methods": [
+        "TelegramBot"
+      ],
+      "dependencies": [
+        "../agent/logger",
+        "./tg_bot_logic",
+        "./ai_manager",
+        "telegraf"
+      ]
+    },
+    "tg_bot_controller": {
+      "file": "server\\tg_bot_logic.js",
+      "trigger": "telegram_webhook",
+      "methods": [
+        "TelegramBotController"
+      ],
+      "dependencies": [
+        "fs",
+        "path",
+        "crypto",
+        "../agent/logger"
+      ]
+    },
+    "vpn_controller_main": {
+      "file": "server\\vpn_controller.js",
+      "trigger": "server_start",
+      "methods": [
+        "VpnController",
+        "request",
+        "request"
+      ],
+      "dependencies": [
+        "fs",
+        "path",
+        "https",
+        "child_process",
+        "../agent/logger"
+      ]
+    },
+    "central_command_server": {
+      "file": "server.js",
+      "trigger": "application_start",
+      "methods": [
+        "checkRateLimit",
+        "processPayout",
+        "recoverPendingTransactions",
+        "saveMetadata",
+        "loadClientDB",
+        "saveClientDB",
+        "deductCredits",
+        "saveJobsDB",
+        "loadJobsDB",
+        "findBestNode",
+        "allocateJob",
+        "handleNodeDisconnect",
+        "verifySignature",
+        "sendSigned",
+        "checkAuth",
+        "loadDB",
+        "saveDB",
+        "serveStatic"
+      ],
+      "dependencies": [
+        "dotenv",
+        "http",
+        "https",
+        "ws",
+        "fs",
+        "path",
+        "crypto",
+        "os",
+        "./agent/logger",
+        "./server/grpc_bridge",
+        "./server/arbitrage_bot",
+        "./server/tg_bot",
+        "child_process",
+        "fast-json-stable-stringify",
+        "geoip-lite",
+        "@ton/ton",
+        "@ton/crypto",
+        "./server/ai_manager",
+        "./server/vpn_controller"
+      ]
+    },
+    "test_crypto_logic": {
+      "file": "tests\\test_crypto_logic.js",
+      "trigger": "manual_verification",
+      "methods": [
+        "testCryptoListener"
+      ],
+      "dependencies": [
+        "../scripts/crypto_listener",
+        "assert",
+        "../agent/logger"
+      ]
+    },
+    "test_payout_logic": {
+      "file": "tests\\test_payout_logic.js",
+      "trigger": "run_via_manual_test",
+      "methods": [
+        "MockTonClient",
+        "MockWallet",
+        "runTest"
+      ],
+      "dependencies": [
+        "fs",
+        "path",
+        "../scripts/payout_calculator",
+        "@ton/core"
+      ]
+    },
+    "test_security_logic": {
+      "file": "tests\\test_security_logic.js",
+      "trigger": "manual_verification",
+      "methods": [
+        "checkRateLimit",
+        "verifyRequest"
+      ],
+      "dependencies": [
+        "crypto",
+        "assert"
+      ]
+    },
+    "unit_test_hmac": {
+      "file": "tests\\unit\\test_hmac.js",
+      "trigger": "pre_release_check",
+      "methods": [
+        "log",
+        "error",
+        "signPayload",
+        "verifySignature",
+        "run"
+      ],
+      "dependencies": [
+        "crypto",
+        "fast-json-stable-stringify"
+      ]
+    },
+    "unit_test_reputation": {
+      "file": "tests\\unit\\test_reputation.js",
+      "trigger": "pre_release_check",
+      "methods": [
+        "log",
+        "error",
+        "updateReputation",
+        "run"
+      ],
+      "dependencies": []
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "name": "gpu-arbitrage-node",
+  "version": "3.3.0-STRICT",
+  "description": "Hardware-Constraint Logic Engine (GPU)",
+  "type": "module",
+  "main": "agent/main.js",
+  "bin": {
+    "gpu-node": "agent/main.js",
+    "gpu-server": "server.js"
+  },
+  "scripts": {
+    "start": "node agent/main.js",
+    "server": "node server.js",
+    "test": "node scripts/test_scenario.cjs",
+    "unit": "node tests/jobs.test.js && node tests/chat_router.test.js",
+    "unit:watch": "node scripts/unit_watch.cjs",
+    "check": "npm run lint && npm run unit",
+    "prepare": "node scripts/setup_hooks.cjs || husky install",
+    "verify": "npm run lint && npm run unit && npm run test",
+    "verify:admin": "set TEST_PORT=3020&& npm run verify",
+    "fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "inquisitor": "node scripts/inquisitor.js",
+    "atlas": "node scripts/atlas-sync.cjs",
+    "build": "node --experimental-sea-config sea-config.json && node -e \"require('fs').copyFileSync(process.execPath, 'dist/gpu-node.exe')\"",
+    "integration": "node scripts/test_financial_e2e.cjs && node scripts/test_tg_bot_flow.cjs && node scripts/test_vpn_controller.cjs",
+    "integration:fast": "node scripts/test_tg_bot_flow.cjs",
+    "integration:full": "npm run integration",
+    "boot": "node main.js",
+    "service:install": "node agent/service.js install",
+    "service:uninstall": "node agent/service.js uninstall",
+    "deploy-agent": "node scripts/deploy_agent.cjs"
+  },
+  "lint-staged": {
+    "**/*.js": "eslint --fix",
+    "**/*.{json,md,yml,yaml}": "prettier --write"
+  },
+  "dependencies": {
+    "@grpc/grpc-js": "^1.14.3",
+    "@grpc/proto-loader": "^0.8.0",
+    "@ton/core": "^0.63.1",
+    "@ton/crypto": "^3.3.0",
+    "@ton/ton": "^16.2.2",
+    "dotenv": "^17.3.1",
+    "fast-json-stable-stringify": "^2.1.0",
+    "geoip-lite": "^1.4.10",
+    "https-proxy-agent": "^7.0.6",
+    "socks-proxy-agent": "^7.0.0",
+    "sqlite3": "^5.1.7",
+    "systeminformation": "^5.21.22",
+    "telegraf": "^4.16.3",
+    "ws": "^8.16.0"
+  },
+  "optionalDependencies": {
+    "node-windows": "^1.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.2.7",
+    "prettier": "^3.8.1",
+    "proxyquire": "^2.1.3"
+  }
+}
